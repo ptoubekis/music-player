@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="TextAppearance.QueueItemTitle" parent="">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.QueueItemTitle.Selected" parent="">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@android:color/holo_blue_bright</item>
+    </style>
+
+    <style name="TextAppearance.QueueItemSubtitle" parent="">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.QueueItemSubtitle.Selected" parent="">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@android:color/holo_blue_bright</item>
+    </style>
+
+</resources>

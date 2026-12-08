@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/view_content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Snackbars attach to the nearest CoordinatorLayout. This one keeps them inside the
+        fragment's bounds, above the playback controls or the docked toolbar, instead of the outer
+        one where the bottom sheet covers them. The FABs, as its direct children, move up to make
+        room for the snackbars. -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/list_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="88dp"
+            android:scrollbars="vertical"
+            tools:listitem="@layout/item_playlist" />
+
+        <TextView
+            android:id="@+id/empty_textview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/no_songs"
+            android:visibility="gone" />
+
+        <!-- Sits 16dp above button_add: 16dp (button_add margin) + 56dp (button_add size) + 16dp -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/button_scroll_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="88dp"
+            android:contentDescription="@string/scroll_to_bottom"
+            android:src="@drawable/round_keyboard_arrow_down_24"
+            android:visibility="visible"
+            app:fabSize="mini" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/button_add"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:contentDescription="@string/add_playlist_item"
+            android:src="@drawable/round_add_24" />
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <!-- Shown in selection mode, in place of the playback controls that the action mode hides.
+        It has the height of the collapsed controls, so that the list keeps its size. The window
+        insets are handled by the fragment. -->
+    <com.google.android.material.dockedtoolbar.DockedToolbarLayout
+        android:id="@+id/docked_toolbar"
+        style="?attr/dockedToolbarStyle"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottomBarHeight"
+        android:fitsSystemWindows="false"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:visibility="gone"
+        app:paddingBottomSystemWindowInsets="false"
+        app:paddingTopSystemWindowInsets="false"
+        tools:visibility="visible">
+
+        <!-- The actions of the action mode, which all have an icon -->
+        <com.ptoubekis.musicplayer.ui.EqualWidthLayout
+            android:id="@+id/docked_toolbar_content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+            <Button
+                android:id="@+id/button_edit"
+                style="@style/Widget.App.DockedToolbar.Button"
+                android:text="@string/edit"
+                app:icon="@drawable/round_edit_24" />
+
+            <Button
+                android:id="@+id/button_move"
+                style="@style/Widget.App.DockedToolbar.Button"
+                android:text="@string/move"
+                app:icon="@drawable/round_drive_file_move_24" />
+
+            <Button
+                android:id="@+id/button_delete"
+                style="@style/Widget.App.DockedToolbar.Button"
+                android:text="@string/delete"
+                app:icon="@drawable/round_delete_24" />
+
+        </com.ptoubekis.musicplayer.ui.EqualWidthLayout>
+
+    </com.google.android.material.dockedtoolbar.DockedToolbarLayout>
+
+</LinearLayout>

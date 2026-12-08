@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snackbars attach to the nearest CoordinatorLayout. This one keeps them inside the fragment's
+    bounds, above the playback controls, instead of the outer one where the bottom sheet covers them. -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:scrollbars="vertical"
+            tools:listitem="@layout/item_playlist_info" />
+
+        <!-- Shown in selection mode, in place of the playback controls that the action mode hides.
+            It has the height of the collapsed controls, so that the list keeps its size. The
+            window insets are already handled by the containers. -->
+        <com.google.android.material.dockedtoolbar.DockedToolbarLayout
+            android:id="@+id/docked_toolbar"
+            style="?attr/dockedToolbarStyle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/bottomBarHeight"
+            android:fitsSystemWindows="false"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:visibility="gone"
+            app:paddingBottomSystemWindowInsets="false"
+            app:paddingTopSystemWindowInsets="false"
+            tools:visibility="visible">
+
+            <!-- All the buttons have the width of the widest one, or shrink to fit -->
+            <com.ptoubekis.musicplayer.ui.EqualWidthLayout
+                android:id="@+id/docked_toolbar_content"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
+
+                <Button
+                    android:id="@+id/button_rename"
+                    style="@style/Widget.App.DockedToolbar.Button"
+                    android:text="@string/rename"
+                    app:icon="@drawable/round_edit_24" />
+
+                <Button
+                    android:id="@+id/button_delete"
+                    style="@style/Widget.App.DockedToolbar.Button"
+                    android:text="@string/delete"
+                    app:icon="@drawable/round_delete_24" />
+
+                <Button
+                    android:id="@+id/button_export"
+                    style="@style/Widget.App.DockedToolbar.Button"
+                    android:text="@string/export"
+                    app:icon="@drawable/round_share_24" />
+
+                <!-- Opens the actions of the action mode's overflow menu -->
+                <Button
+                    android:id="@+id/button_more"
+                    style="@style/Widget.App.DockedToolbar.Button"
+                    android:text="@string/more"
+                    app:icon="@drawable/round_more_vert_24" />
+
+            </com.ptoubekis.musicplayer.ui.EqualWidthLayout>
+
+        </com.google.android.material.dockedtoolbar.DockedToolbarLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/empty_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/no_playlists"
+        android:visibility="gone" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

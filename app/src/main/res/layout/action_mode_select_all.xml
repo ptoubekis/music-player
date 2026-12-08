@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Takes the place of the close button of the contextual action bar, see closeItemLayout in the
+    action mode style, with the id the bar expects. SelectAllButton turns it into a button that
+    selects or deselects all the items, and sets its icon, above the label.
+    The bar gives it its wrapped height and centers it. The top padding leaves room for the ripple,
+    a 40dp square centered on the icon, see bg_action_mode_select_all, which SelectAllButtonView
+    starts from the icon's center. -->
+<com.ptoubekis.musicplayer.ui.SelectAllButtonView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@id/action_mode_close_button"
+    style="?attr/actionModeCloseButtonStyle"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:layout_marginEnd="16dp"
+    android:background="@drawable/bg_action_mode_select_all"
+    android:clickable="true"
+    android:contentDescription="@string/select_all"
+    android:drawablePadding="2dp"
+    android:focusable="true"
+    android:gravity="center"
+    android:maxLines="1"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp"
+    android:text="@string/all"
+    android:textAppearance="?attr/textAppearanceLabelMedium"
+    android:textColor="?attr/colorControlNormal"
+    app:drawableTopCompat="@drawable/ic_round_check_box_outline_blank_24"
+    tools:layout_height="?android:actionBarSize" />

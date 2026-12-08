@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected tab indicator. Applied in code, as the tab layout doesn't support a state list for
+    the indicator. The disabled alpha matches the selected tab's text in selector_tab_color. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/colorPrimary" android:state_enabled="true" />
+    <item android:alpha="0.4" android:color="?attr/colorPrimary" />
+</selector>

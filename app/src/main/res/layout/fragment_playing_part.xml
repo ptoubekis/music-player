@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingTop="16dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:id="@+id/layout_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_album"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/album_art"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Small"
+            tools:src="@drawable/album_art_sample" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="16dp"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
+                android:textColor="?colorOnSurface"
+                android:textSize="18sp"
+                tools:text="@string/title" />
+
+            <TextView
+                android:id="@+id/text_artist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?colorOnSurfaceVariant"
+                android:textSize="14sp"
+                tools:text="@string/artist" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/text_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="@string/no_items_in_queue"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/button_seek_back"
+        android:layout_width="@dimen/repeat_button_size"
+        android:layout_height="@dimen/repeat_button_size"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/button_circle_background"
+        android:contentDescription="@string/rewind"
+        android:padding="@dimen/repeat_button_padding"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/round_replay_5_24"
+        app:tint="@color/selector_button_white" />
+
+    <ImageButton
+        android:id="@+id/button_repeat"
+        android:layout_width="@dimen/repeat_button_size"
+        android:layout_height="@dimen/repeat_button_size"
+        android:background="@drawable/button_circle_background"
+        android:contentDescription="@string/repeat_mode"
+        android:padding="@dimen/repeat_button_padding"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_queue"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toEndOf="@id/button_seek_back"
+        app:srcCompat="@drawable/round_repeat_24"
+        app:tint="?colorOnSurface" />
+
+    <ImageButton
+        android:id="@+id/button_queue"
+        android:layout_width="@dimen/repeat_button_size"
+        android:layout_height="@dimen/repeat_button_size"
+        android:layout_marginHorizontal="4dp"
+        android:background="@drawable/button_circle_background"
+        android:contentDescription="@string/queue"
+        android:padding="@dimen/repeat_button_padding"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_shuffle"
+        app:layout_constraintStart_toEndOf="@id/button_repeat"
+        app:srcCompat="@drawable/round_queue_music_24"
+        app:tint="?colorOnSurface" />
+
+    <ImageButton
+        android:id="@+id/button_shuffle"
+        android:layout_width="@dimen/repeat_button_size"
+        android:layout_height="@dimen/repeat_button_size"
+        android:background="@drawable/button_circle_background"
+        android:contentDescription="@string/shuffle_mode"
+        android:padding="@dimen/repeat_button_padding"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_seek_forward"
+        app:layout_constraintStart_toEndOf="@id/button_queue"
+        app:srcCompat="@drawable/ic_round_shuffle_24"
+        app:tint="?colorOnSurface" />
+
+    <ImageButton
+        android:id="@+id/button_seek_forward"
+        android:layout_width="@dimen/repeat_button_size"
+        android:layout_height="@dimen/repeat_button_size"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/button_circle_background"
+        android:contentDescription="@string/skip_forward"
+        android:padding="@dimen/repeat_button_padding"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:srcCompat="@drawable/round_forward_5_24"
+        app:tint="@color/selector_button_white" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

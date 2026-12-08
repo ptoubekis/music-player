@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:layout_height="@dimen/bottomBarHeight">
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+        android:layout_width="0dp"
+        android:layout_height="4dp"
+        android:max="100"
+        android:progress="20"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/linear_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/progress_bar">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_album"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/album_art"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/progress_bar"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Small"
+            app:srcCompat="@drawable/album_art_sample" />
+
+        <TextView
+            android:id="@+id/text_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/title"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            app:layout_constraintBottom_toBottomOf="@id/image_album"
+            app:layout_constraintEnd_toStartOf="@id/button_previous"
+            app:layout_constraintStart_toEndOf="@id/image_album"
+            app:layout_constraintTop_toTopOf="@id/image_album" />
+
+        <ImageButton
+            android:id="@+id/button_previous"
+            android:layout_width="@dimen/controls_button_size"
+            android:layout_height="@dimen/controls_button_size"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/button_circle_background"
+            android:contentDescription="@string/previous"
+            android:padding="@dimen/controls_button_padding"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="@id/image_album"
+            app:layout_constraintEnd_toStartOf="@id/button_play_pause"
+            app:layout_constraintTop_toTopOf="@id/image_album"
+            app:srcCompat="@drawable/ic_round_skip_previous_48"
+            app:tint="@color/selector_button_white" />
+
+        <ImageButton
+            android:id="@+id/button_play_pause"
+            android:layout_width="@dimen/controls_button_size"
+            android:layout_height="@dimen/controls_button_size"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/button_circle_background"
+            android:contentDescription="@string/play_pause"
+            android:padding="@dimen/controls_button_padding"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="@id/image_album"
+            app:layout_constraintEnd_toStartOf="@id/button_next"
+            app:layout_constraintTop_toTopOf="@id/image_album"
+            app:srcCompat="@drawable/ic_round_play_arrow_32"
+            app:tint="@color/selector_button_white" />
+
+        <ImageButton
+            android:id="@+id/button_next"
+            android:layout_width="@dimen/controls_button_size"
+            android:layout_height="@dimen/controls_button_size"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/button_circle_background"
+            android:contentDescription="@string/next"
+            android:padding="@dimen/controls_button_padding"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="@id/image_album"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/image_album"
+            app:srcCompat="@drawable/ic_round_skip_next_48"
+            app:tint="@color/selector_button_white" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

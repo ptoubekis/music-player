@@ -1,0 +1,24 @@
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+    <dimen name="controls_button_size">48dp</dimen>
+    <dimen name="controls_button_padding">8dp</dimen>
+    <dimen name="repeat_button_size">48dp</dimen>
+    <dimen name="repeat_button_padding">8dp</dimen>
+    <dimen name="listItem_cornerRadius">12dp</dimen>
+    <dimen name="item_albumArtSize">44dp</dimen>
+    <dimen name="item_titleSubtitleGap">2dp</dimen>
+    <dimen name="twoLineListItem_contentHeight">56dp</dimen>
+    <!-- Height of the collapsed playback controls, and of the docked toolbars that take their
+        place while an action mode hides them -->
+    <dimen name="bottomBarHeight">72dp</dimen>
+    <!-- Insets around plain Dialog windows -->
+    <dimen name="dialog_background_inset_horizontal">12dp</dimen>
+    <dimen name="dialog_background_inset_vertical">32dp</dimen>
+    <!-- Widths of plain Dialog windows, as fractions of the screen width, when the screen width is
+        its major (landscape) or minor (portrait) axis. Same as the Material alert dialogs. -->
+    <item name="dialog_width_major" type="dimen">65%</item>
+    <item name="dialog_width_minor" type="dimen">95%</item>
+</resources>

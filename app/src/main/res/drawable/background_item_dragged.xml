@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opaque, so that the dragged item hides the items it is dragged over, and gives the item an
+    outline to cast a shadow with the elevation set by ItemTouchHelper -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?colorSurfaceContainerHigh" />
+    <corners android:radius="@dimen/listItem_cornerRadius" />
+</shape>

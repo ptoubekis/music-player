@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_save_playlist"
+        android:icon="@drawable/round_save_24"
+        android:title="@string/save_queue_to_playlist"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_load_playlist"
+        android:title="@string/load_playlist_to_queue" />
+    <item
+        android:id="@+id/action_clear_queue"
+        android:title="@string/clear_queue" />
+</menu>

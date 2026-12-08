@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ripple of the select all button of the action mode (action_mode_select_all), limited to a
+    rounded square slightly bigger than its icon. The icon is 24dp, centered horizontally, below a
+    top padding of 8dp, so the 32dp square, 4dp from the top, has the same center. Its corners are
+    rounded in the proportion of the checkbox of the icon, 2 for a side of 18. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item
+        android:id="@android:id/mask"
+        android:width="32dp"
+        android:height="32dp"
+        android:top="4dp"
+        android:gravity="top|center_horizontal">
+        <shape android:shape="rectangle">
+            <corners android:radius="3.5dp" />
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_main"
+    app:startDestination="@id/libraryFragment">
+
+    <fragment
+        android:id="@+id/libraryFragment"
+        android:name="com.ptoubekis.musicplayer.ui.LibraryFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_library">
+        <action
+            android:id="@+id/action_libraryFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_libraryFragment_to_playlistViewerFragment"
+            app:destination="@id/playlistViewerFragment" />
+        <action
+            android:id="@+id/action_libraryFragment_to_artistFragment"
+            app:destination="@id/artistFragment" />
+        <action
+            android:id="@+id/action_libraryFragment_to_albumFragment"
+            app:destination="@id/albumFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.ptoubekis.musicplayer.ui.SearchFragment"
+        android:label="@string/search"
+        tools:layout="@layout/fragment_search_results">
+        <action
+            android:id="@+id/action_searchFragment_to_libraryResultsFragment"
+            app:destination="@id/libraryResultsFragment" />
+        <action
+            android:id="@+id/action_searchFragment_to_playlistResultsFragment"
+            app:destination="@id/playlistResultsFragment" />
+        <action
+            android:id="@+id/action_searchFragment_to_playlistViewerFragment"
+            app:destination="@id/playlistViewerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/libraryResultsFragment"
+        android:name="com.ptoubekis.musicplayer.ui.LibrarySearchResultsFragment"
+        android:label="@string/library"
+        tools:layout="@layout/fragment_search_results_all" />
+
+    <fragment
+        android:id="@+id/playlistResultsFragment"
+        android:name="com.ptoubekis.musicplayer.ui.PlaylistSearchResultsFragment"
+        android:label="@string/playlist_items"
+        tools:layout="@layout/fragment_search_results_all">
+        <action
+            android:id="@+id/action_playlistResultsFragment_to_playlistViewerFragment"
+            app:destination="@id/playlistViewerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/playlistViewerFragment"
+        android:name="com.ptoubekis.musicplayer.ui.PlaylistViewerFragment"
+        android:label=""
+        tools:layout="@layout/fragment_playlist_viewer">
+        <argument
+            android:name="playlistId"
+            app:argType="long" />
+        <argument
+            android:name="highlightItemId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/artistFragment"
+        android:name="com.ptoubekis.musicplayer.ui.ArtistFragment"
+        android:label=""
+        tools:layout="@layout/fragment_artist">
+        <argument
+            android:name="artistName"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_artistFragment_to_albumFragment"
+            app:destination="@id/albumFragment" />
+        <action
+            android:id="@+id/action_artistFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/albumFragment"
+        android:name="com.ptoubekis.musicplayer.ui.AlbumFragment"
+        android:label=""
+        tools:layout="@layout/fragment_album">
+        <argument
+            android:name="albumId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_albumFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+    </fragment>
+</navigation>

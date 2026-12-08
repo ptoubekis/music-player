@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Snackbars attach to the nearest CoordinatorLayout. This one keeps them inside the
+        fragment's bounds, above the playback controls or the docked toolbar. -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/list_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/text_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginVertical="16dp"
+            android:text="@string/no_radio_stations"
+            android:textAlignment="center"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="vertical"
+            android:visibility="visible"
+            tools:itemCount="5"
+            tools:listitem="@layout/item_radio" />
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <!-- Shown in selection mode, in place of the playback controls that the action mode hides.
+        It has the height of the collapsed controls, so that the list keeps its size. The window
+        insets are handled by the fragment. -->
+    <com.google.android.material.dockedtoolbar.DockedToolbarLayout
+        android:id="@+id/docked_toolbar"
+        style="?attr/dockedToolbarStyle"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottomBarHeight"
+        android:fitsSystemWindows="false"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:visibility="gone"
+        app:paddingBottomSystemWindowInsets="false"
+        app:paddingTopSystemWindowInsets="false"
+        tools:visibility="visible">
+
+        <!-- The actions of the action mode, which all have an icon -->
+        <com.ptoubekis.musicplayer.ui.EqualWidthLayout
+            android:id="@+id/docked_toolbar_content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+            <Button
+                android:id="@+id/button_edit"
+                style="@style/Widget.App.DockedToolbar.Button"
+                android:text="@string/edit"
+                app:icon="@drawable/round_edit_24" />
+
+            <Button
+                android:id="@+id/button_delete"
+                style="@style/Widget.App.DockedToolbar.Button"
+                android:text="@string/delete"
+                app:icon="@drawable/round_delete_24" />
+
+        </com.ptoubekis.musicplayer.ui.EqualWidthLayout>
+
+    </com.google.android.material.dockedtoolbar.DockedToolbarLayout>
+
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Duration in ms of the layout changes when an action mode starts or finishes -->
+    <integer name="action_mode_transition_duration">250</integer>
+</resources>

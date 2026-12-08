@@ -1,0 +1,89 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Widget.App.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.ActionBar</item>
+    </style>
+
+    <style name="Widget.App.ActionMode" parent="Widget.Material3.ActionMode">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.ActionMode</item>
+        <item name="overlay">@style/ThemeOverlay.App.ActionMode</item>
+        <!-- Important -->
+        <item name="background">?actionModeBackground</item>
+        <!-- A select/deselect all button in place of the close button, see SelectAllButton -->
+        <item name="closeItemLayout">@layout/action_mode_select_all</item>
+    </style>
+
+    <!-- A button of a docked toolbar, with its label below its icon. All the buttons of a toolbar
+        are given the same width by an EqualWidthLayout, so the label is cut short if needed. -->
+    <style name="Widget.App.DockedToolbar.Button" parent="Widget.Material3.DockedToolbar.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="iconGravity">top</item>
+        <item name="iconPadding">4dp</item>
+    </style>
+
+    <style name="ThemeOverlay.App.ActionBar" parent="">
+        <item name="colorControlNormal">?colorOnSurfaceVariant</item>
+        <item name="iconTint">?colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="ThemeOverlay.App.ActionMode" parent="">
+        <!-- For normal action bar -->
+        <item name="iconTint">?colorControlNormal</item>
+        <!-- For contextual bar -->
+        <item name="android:iconTint" tools:targetApi="26">?colorControlNormal</item>
+        <!-- Actions shown as text -->
+        <item name="actionMenuTextAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="actionMenuTextColor">@color/selector_action_mode_text</item>
+    </style>
+
+    <style name="TextAppearance.QueueItemTitle" parent="">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.QueueItemTitle.Selected" parent="">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/blue_dark_resolution</item>
+    </style>
+
+    <style name="TextAppearance.QueueItemSubtitle" parent="">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.QueueItemSubtitle.Selected" parent="">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/blue_dark_resolution</item>
+    </style>
+
+    <style name="TextAppearance.Error" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorError</item>
+    </style>
+
+    <style name="Widget.App.TwoLineListItemTitle" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?colorOnSurface</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="Widget.App.TwoLineListItemSubtitle" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?colorOnSurfaceVariant</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- Theme overlay for plain Dialogs with a custom layout, so they match the
+         Material 3 dialogs created with MaterialAlertDialogBuilder. -->
+    <style name="ThemeOverlay.App.Dialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="android:windowBackground">@drawable/bg_dialog_material3</item>
+        <item name="android:windowElevation">6dp</item>
+        <item name="android:windowMinWidthMajor">@dimen/dialog_width_major</item>
+        <item name="android:windowMinWidthMinor">@dimen/dialog_width_minor</item>
+    </style>
+
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Window background for plain Dialogs, matching the Material 3 alert dialog container. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="@dimen/dialog_background_inset_horizontal"
+    android:insetTop="@dimen/dialog_background_inset_vertical"
+    android:insetRight="@dimen/dialog_background_inset_horizontal"
+    android:insetBottom="@dimen/dialog_background_inset_vertical">
+    <shape android:shape="rectangle">
+        <corners android:radius="28dp" />
+        <solid android:color="?attr/colorSurfaceContainerHigh" />
+    </shape>
+</inset>

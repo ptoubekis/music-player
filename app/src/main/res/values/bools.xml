@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Whether the app bar scrolls away with the content in landscape orientation, to leave more
+        height for it. This is the only switch of the feature. It never applies to portrait. -->
+    <bool name="hideAppBarOnScroll">false</bool>
+</resources>
